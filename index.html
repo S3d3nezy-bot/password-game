@@ -1,0 +1,24 @@
+<!doctype html><html lang='ar' dir='rtl'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>لغز</title><body style="font-family:Arial;background:#222;color:#fff;text-align:center">
+<h2>🔒 اكتشف كلمة المرور</h2><div id='c'></div><button onclick='gen()'>لغز جديد</button><button onclick='showAns()'>إظهار الحل</button><p id='ans'></p>
+<script>
+let pass=[];
+function uniq(){let a=[];while(a.length<3){let n=Math.floor(Math.random()*10);if(!a.includes(n))a.push(n);}return a;}
+function score(g){let r=0,w=0;for(let i=0;i<3;i++){if(g[i]==pass[i])r++;else if(pass.includes(g[i]))w++;}return [r,w];}
+function gen(){pass=uniq();let html='';let made=0;
+while(made<5){
+ let g=uniq();let s=score(g);let t='';
+ if(s[0]==0&&s[1]==0)t='لا يوجد أي رقم صحيح';
+ else if(s[0]==1&&s[1]==0)t='رقم واحد صحيح وفي المكان الصحيح';
+ else if(s[0]==0&&s[1]==1)t='رقم واحد صحيح لكن في المكان الخطأ';
+ else if(s[0]==0&&s[1]==2)t='رقمان صحيحان لكن في المكان الخطأ';
+ else if(s[0]==2&&s[1]==0)t='رقمان صحيحان وفي المكان الصحيح';
+ else continue;
+ html+="<div style='background:#333;margin:8px auto;padding:10px;max-width:300px;border-radius:8px'>"+g.join(" ")+"<br>"+t+"</div>";
+ made++;
+}
+document.getElementById('c').innerHTML=html;document.getElementById('ans').textContent='';
+}
+function showAns(){document.getElementById('ans').textContent='الحل: '+pass.join('');}
+gen();
+</script>
